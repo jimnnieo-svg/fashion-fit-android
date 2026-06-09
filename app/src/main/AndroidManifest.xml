@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Capston"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Capston"
+        tools:targetApi="31">
+
+        <!-- 1. 앱을 켜면 가장 먼저 실행되는 온보딩 화면 -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2. 메인 화면 -->
+        <activity android:name=".MainActivity" android:exported="false" />
+
+        <!-- 3. 기존에 만들어둔 화면들 -->
+        <activity android:name=".AnalysisActivity" android:exported="false" />
+        <activity android:name=".ResultActivity" android:exported="false" />
+        <activity android:name=".MyPageActivity" android:exported="false" />
+
+        <!-- 🌟 4. 방금 새로 만든 AI 코디 추천 화면 (application 울타리 안쪽에 안전하게 안착!) 🌟 -->
+        <activity android:name=".RecommendationActivity" android:exported="false" />
+        <activity android:name=".ClosetActivity" android:exported="false" />
+    </application> <!-- 여기서 application 울타리가 끝납니다 -->
+</manifest>
